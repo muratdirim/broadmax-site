@@ -55,12 +55,16 @@
 .bolge .ik { font-size: 18px }
 
 /* ---------- ana sayfa ---------- */
-.hero { position: relative; height: 720px; background: var(--dark); color: #fff; overflow: hidden }
+.hero { --boy: clamp(720px, 40vw, 1100px); --tas: calc(var(--boy) * .105); position: relative; z-index: 1; height: var(--boy); background: var(--dark); color: #fff }
 .sahne { position: absolute; inset: 0; overflow: hidden }
-.sahne img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s }
+.sahne img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; opacity: 0; transition: opacity .9s }
+/* Fibo'nun ayakkabıları ve ışık dalgaları beyaz kavisin önüne taşar */
+.sahne img:first-child, .hero .tas { height: calc(100% + var(--tas)); inset: 0 0 auto }
+.hero .tas { position: absolute; width: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; opacity: 0; transition: opacity .9s; pointer-events: none; -webkit-mask-image: linear-gradient(#000 calc(100% - 70px), transparent); mask-image: linear-gradient(#000 calc(100% - 70px), transparent) }
+.hero .tas.ac { opacity: 1 }
 .sahne img.ac { opacity: 1 }
 .sahne::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0D120BB3, #0D120B00 28%) }
-.hero .ic { padding-top: 168px }
+.hero .ic { padding-top: calc(168px + (var(--boy) - 720px) * .45) }
 .hero .logo-b { width: 330px }
 .hero h1 { font-size: 104px; line-height: 1.05; letter-spacing: -.03em; margin: 12px 0 0 -4px }
 .hero .cizgi { width: 420px }

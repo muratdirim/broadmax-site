@@ -62,6 +62,8 @@
 
   /* ana sayfa */
   .hero { height: auto }
+  .hero .tas { display: none }
+  .sahne img:first-child { height: 100% }
   .sahne { position: relative; height: 372px; inset: auto }
   .sahne img { object-position: var(--mx, 75%) 50% }
   .sahne::after { background: linear-gradient(#0D120B00 56%, var(--dark) 99%) }
