@@ -1,0 +1,208 @@
+/* Pencereler: masaüstünde ortada, telefonda alttan açılır ve kendi içinde kayar. */
+dialog { border: 0; padding: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: #0D120BA6; color: var(--ink); overflow-y: auto; overscroll-behavior: contain }
+dialog::backdrop { background: none }
+dialog[open] { animation: kararma .2s }
+@supports (backdrop-filter: blur(1px)) { dialog { backdrop-filter: blur(6px) } }
+@keyframes kararma { from { opacity: 0 } }
+html:has(dialog[open]), html.kilit { overflow: hidden }
+.p-alan { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 160px 40px 40px }
+.pen { position: relative; width: min(var(--w, 760px), 100%); background: #fff; border-radius: 30px; padding: 40px 48px 48px; box-shadow: 0 30px 80px #00000080; animation: gel .35s var(--yay) }
+@keyframes gel { from { opacity: 0; transform: translateY(26px) } }
+.pen h2 { font-size: 32px; letter-spacing: -.01em }
+.pen h2:focus { outline: 0 }
+.pen .bas-s { display: flex; align-items: center; gap: 20px; padding-right: 180px }
+.pen .iki { align-items: start }
+.pen .bas-s img { width: 116px }
+.pen > .cizgi, .pen-ic > .cizgi { width: 220px; margin-bottom: 26px }
+.kapat { position: absolute; right: -18px; top: -18px; width: 48px; height: 48px; border-radius: 50%; background: #1B1E21; color: #fff; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--g); z-index: 6; transition: .2s }
+.kapat .ik { font-size: 22px }
+.kapat:hover { background: var(--g); color: var(--ink); transform: rotate(90deg) }
+.secilen { display: flex; align-items: stretch; justify-content: space-between; background: var(--gl); border-radius: 16px; min-height: 64px; font-size: 17px; font-weight: 600; overflow: hidden }
+.secilen span { padding: 12px 22px; align-self: center }
+.secilen b { display: grid; place-items: center; min-width: 140px; padding: 0 18px; background: var(--ink); color: #fff; border-radius: 20px 16px 16px 20px; font-size: 22px; white-space: nowrap }
+.kucuk-y { font-size: 13px; line-height: 1.65; color: var(--mut) }
+.kucuk-y.b { font-size: 15px }
+.banka { display: grid; gap: 12px }
+.banka li { display: flex; align-items: center; gap: 20px; padding: 14px 20px; background: #F5F9F0; border-radius: 18px; line-height: 1.5 }
+.banka .ikon-k { width: 48px; height: 48px; border-radius: 14px }
+.banka div { min-width: 0; flex: 1 }
+.banka small { display: block; font-size: 13px; font-weight: 600; color: var(--gd) }
+.banka b { display: block; font-size: 18px; font-variant-numeric: tabular-nums }
+.banka span { font-size: 12px; font-weight: 500; color: var(--mut) }
+.banka button { flex: none; min-width: 92px; min-height: 44px; border-radius: 12px; padding: 0 14px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--kenar); font-size: 14px; font-weight: 600 }
+.banka button:hover { background: var(--gl) }
+
+/* başarı işareti */
+.onay { --b: 112px; width: var(--b); height: var(--b); border-radius: 50%; background: #DDEFC9; display: grid; place-items: center; flex: none; margin-inline: auto }
+.onay > span { width: 74%; height: 74%; border-radius: 50%; background: var(--g); display: grid; place-items: center; animation: patla .5s var(--yay) both }
+.onay.sari > span { background: #F2C14E }
+.onay .ik { font-size: calc(var(--b) * .38) }
+.onay .ik path { stroke-dasharray: 70; animation: ciz .6s .2s ease-out both }
+@keyframes ciz { from { stroke-dashoffset: 70 } to { stroke-dashoffset: 0 } }
+@keyframes patla { from { transform: scale(.4) } 60% { transform: scale(1.08) } }
+.sonuc { text-align: center; padding: 6px 0 }
+.sonuc h3 { font-size: 28px; margin: 18px 0 8px }
+.sonuc p { max-width: 424px; margin: 0 auto 26px; line-height: 1.6; color: var(--yazi) }
+.sonuc.kutulu { border-radius: 24px; background: var(--gl); padding: 30px 28px 10px; margin-bottom: 20px }
+.sonuc.kutulu.sari { background: #FFF8E6 }
+.sonuc.kutulu.k h3 { font-size: 22px; line-height: 1.35; max-width: 420px; margin: 22px auto 26px }
+
+/* açılış penceresi */
+.acilis { --w: 986px; padding: 0; background: #fff; overflow: visible }
+.acilis .gor { position: relative; height: min(657px, 62vh); min-height: 420px; border-radius: 30px 30px 0 0; overflow: hidden; color: #fff; background: var(--dark) }
+.acilis .gor > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 40% }
+.acilis .gor::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0D120BD9, #0D120B00 65%) }
+.acilis .yz { position: relative; z-index: 1; padding: 36px 44px }
+.acilis .yz > img { width: 170px }
+.acilis .dev { font-size: 84px; font-weight: 800; line-height: 1.05; letter-spacing: -.04em; color: #A6EB5C; margin-left: -4px }
+.acilis h2 { font-size: 46px; line-height: 1.12; letter-spacing: -.02em }
+.acilis .cizgi { width: 300px }
+.acilis .yz p { margin-top: 18px; font-size: 18px; font-weight: 500 }
+.acilis .alt-d { padding: 16px }
+.acilis .btn { font-size: 18px; min-height: 59px }
+
+/* Airfiber adımları */
+.airf { --w: 1080px }
+.af { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 40px }
+.af .sol { display: flex; flex-direction: column }
+.af .sol .et { font-weight: 600; color: var(--gd) }
+.af .sol h3 { font-size: 20px; letter-spacing: 0; margin: 4px 0 6px }
+.af .sol > p { font-size: 15px; color: var(--mut) }
+.af .sol > .gorsel { flex: 1; min-height: 300px; margin-top: 16px; border-radius: 22px; background: #8CD9EC url(../img/harita.webp) 48% 50% / auto 118% no-repeat }
+.adimlar { display: flex; align-items: flex-end; gap: 22px; margin-bottom: 14px }
+.adimlar small { display: block; font-size: 12px; font-weight: 600; color: var(--gd); letter-spacing: .08em }
+.adimlar .n { font-size: 16px; font-weight: 600; color: var(--mut); line-height: 1.2; white-space: nowrap }
+.adimlar .n b { font-size: 26px; color: var(--gd) }
+.adimlar .c { display: flex; gap: 8px; margin-bottom: 10px }
+.adimlar .c i { width: 60px; height: 6px; border-radius: 3px; background: var(--line); transition: background .4s }
+.adimlar .c i.d { background: var(--g) }
+.af .sag-a h3.b { font-size: 22px; letter-spacing: 0 }
+.af .sag-a .a { font-size: 14px; color: var(--mut); margin: 4px 0 14px }
+.af .form { gap: 12px }
+.veya { font-size: 12px; font-weight: 600; color: var(--mut); text-align: center }
+.af .metin-btn { justify-self: center }
+.har-u { justify-self: center; margin-top: -8px }
+.dugmeler2 { display: grid; grid-template-columns: 130px 1fr; gap: 12px; margin-top: 20px }
+.ozet { background: #F5F9F0; border-radius: 18px; padding: 6px 20px; margin-bottom: 14px }
+.ozet li { display: grid; grid-template-columns: 18px 150px 1fr; gap: 10px; align-items: center; min-height: 37px; padding: 5px 0; border-top: 1px solid var(--line); font-size: 15px }
+.ozet li:first-child { border: 0 }
+.ozet .ik { color: var(--gd); font-size: 17px }
+.ozet span { color: var(--mut); font-size: 14px }
+.ozet b { font-weight: 600; overflow-wrap: anywhere }
+.oneri { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5; background: #fff; border-radius: 18px; padding: 6px; box-shadow: inset 0 0 0 1.5px var(--kenar), 0 14px 36px #0D120B33 }
+.oneri [role=option], .oneri .durum { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border-radius: 12px; font-size: 15px; font-weight: 500; cursor: pointer }
+.oneri .durum { color: var(--mut); cursor: default }
+.oneri .ik { font-size: 20px; color: var(--gd) }
+.oneri .odak, .oneri [role=option]:hover { background: var(--gl); font-weight: 600 }
+
+/* haritada seçim */
+.hs { position: relative; height: 444px; border-radius: 22px; overflow: hidden; background: #E8EEDF }
+.hs .zemin { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; display: block }
+.hs .zemin img { width: 100%; height: 100%; object-fit: cover }
+.hs .bilgi { position: absolute; left: 16px; top: 16px; min-height: 34px; display: flex; align-items: center; padding: 4px 14px; border-radius: 17px; background: #15191CE6; color: #fff; font-size: 12px; font-weight: 600; pointer-events: none; max-width: calc(100% - 84px) }
+.hs .hk { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 20px; box-shadow: 0 4px 14px #0D120B33 }
+.hs .daire { position: absolute; width: 156px; height: 156px; margin: -78px; border-radius: 50%; background: #7EBB4233; border: 1.5px solid var(--gd); pointer-events: none; animation: patla .4s var(--yay) }
+.hs .igne { position: absolute; width: 44px; height: 48px; margin: -46px 0 0 -22px; color: var(--gd); animation: dus .4s var(--yay) both }
+.hs .igne svg { width: 32px; height: 32px; margin: 14px auto 0; transition: .2s; transform-origin: 50% 100% }
+.hs .igne.gri { color: #7C8875 }
+.hs .igne[aria-pressed=true] { color: var(--ink); z-index: 2 }
+.hs .igne[aria-pressed=true] svg { transform: scale(1.45) }
+@keyframes dus { from { opacity: 0; transform: translateY(-26px) } }
+.hs .a-kart { position: absolute; left: 12px; right: 12px; bottom: 12px; background: #fff; border-radius: 18px; padding: 12px 16px 14px; box-shadow: 0 8px 26px #0D120B40; animation: belir .25s var(--yay); font-size: 14px; z-index: 3 }
+.a-kart h4 { margin: 0; font-size: 16px }
+.a-kart p { font-size: 12px; color: var(--mut); margin-bottom: 4px }
+.a-kart li { display: grid; grid-template-columns: 18px 112px 1fr; gap: 10px; align-items: center; min-height: 26px; color: var(--mut); font-size: 13px }
+.a-kart li b { color: var(--ink); font-size: 14px; font-weight: 600 }
+.a-kart .ik { color: var(--gd); font-size: 18px }
+.a-kart .btn { min-height: 44px; font-size: 14px; border-radius: 12px; margin-top: 8px }
+.a-kart .btn .ik { color: inherit }
+.durum-r { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 12px !important; background: #DDEFC9; color: var(--gd) !important }
+.durum-r.yok-r { background: #FFF0CC; color: #8A5A00 !important }
+.mob-har { display: none }
+
+/* canlı sohbet */
+#sohbet { position: fixed; right: 88px; bottom: 24px; width: 372px; height: min(640px, calc(100vh - 48px)); z-index: 45; background: #F2F7EC; border-radius: 24px; overflow: hidden; box-shadow: 0 24px 64px #0D120B52; display: flex; flex-direction: column; animation: gel .3s var(--yay); color: var(--ink) }
+#sohbet header { display: flex; align-items: center; gap: 14px; min-height: 92px; padding: 12px 14px 12px 20px; background: var(--koyu); color: #fff }
+#sohbet header .ikon-k { width: 48px; height: 48px; border-radius: 50%; background: var(--g); color: var(--ink) }
+#sohbet header b { display: block; font-size: 18px }
+#sohbet header small { font-size: 12px; color: #DCE8CF; display: flex; align-items: center; gap: 8px; line-height: 1.3 }
+#sohbet header small::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #8CE04A; flex: none }
+#sohbet header button { margin-left: auto; width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF1A; display: none; place-items: center; font-size: 22px; flex: none }
+#sohbet .orta { flex: 1; min-height: 0; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px }
+#sohbet .orta .fibo-k { margin: auto; height: min(330px, 92%); min-height: 120px }
+#sohbet .alt-k { margin: 0 20px 24px; padding: 18px 20px 20px; background: #fff; border-radius: 18px; box-shadow: 0 8px 26px #0D120B1F }
+#sohbet .alt-k b { font-size: 17px }
+#sohbet .alt-k p { font-size: 13px; color: var(--mut); margin: 2px 0 14px }
+.balon { max-width: 84%; padding: 11px 15px; border-radius: 18px 18px 18px 5px; background: #fff; font-size: 15px; line-height: 1.5; box-shadow: 0 3px 12px #0D120B14; overflow-wrap: anywhere; animation: belir .25s var(--yay) }
+.balon.ben { align-self: flex-end; background: var(--g); border-radius: 18px 18px 5px 18px }
+.balon.not-b { align-self: center; background: none; box-shadow: none; color: var(--mut); font-size: 13px; text-align: center }
+#sohbet form { display: flex; gap: 10px; padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); background: #fff }
+#sohbet form button { width: 54px; height: 54px; border-radius: 14px; background: var(--g); display: grid; place-items: center; font-size: 20px; flex: none }
+
+@media (max-width: 1119px) and (min-width: 640px) {
+  .af { grid-template-columns: 1fr }
+  .af .sol { display: none }
+  .airf { --w: 640px }
+  .mob-har { display: block }
+}
+@media (max-width: 639px) {
+  .p-alan { align-items: flex-end; padding: 110px 0 0 }
+  .pen { width: 100%; border-radius: 28px 28px 0 0; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 50px #00000080; animation: alttan .34s var(--yay) }
+  .pen h2 { font-size: 24px; max-width: 190px; line-height: 1.18 }
+  .pen .bas-s { display: block; padding: 0 }
+  .pen .bas-s img { width: 132px; margin-bottom: 10px }
+  .pen > .cizgi { width: 150px; margin-bottom: 18px }
+  .kapat { right: 12px; top: 14px }
+  .secilen { font-size: 15px; min-height: 60px; border-radius: 14px }
+  .secilen span { padding: 10px 14px }
+  .secilen b { min-width: 106px; font-size: 20px; padding: 0 12px; border-radius: 18px 14px 14px 18px }
+  .pen .kucuk-y { font-size: 13px; line-height: 1.55 }
+  .pen .kucuk-y.b { font-size: 14px }
+  .banka li { padding: 12px; gap: 12px; flex-wrap: wrap }
+  .banka .ikon-k { width: 44px; height: 44px }
+  .banka b { font-size: 15px }
+  .banka button { width: 100% }
+  .sonuc h3 { font-size: 24px }
+  .sonuc.kutulu { padding: 28px 18px 8px }
+  .onay { --b: 104px }
+  .acilis { margin: auto 20px; width: auto; border-radius: 28px; padding: 0; animation-name: gel }
+  .p-alan:has(.acilis) { align-items: center; padding: 40px 0 }
+  .acilis .gor { height: min(520px, 70vh); min-height: 400px; border-radius: 28px 28px 0 0 }
+  .acilis .gor > img { top: 34%; height: 66%; object-position: 71% 50% }
+  .acilis .gor::after { background: linear-gradient(var(--dark) 34%, #0D120B00 50%) }
+  .acilis .yz { padding: 24px 22px }
+  .acilis .yz > img { width: 124px; margin-bottom: 8px }
+  .acilis .dev { font-size: 58px }
+  .acilis h2 { font-size: 26px; max-width: none }
+  .acilis .cizgi { width: 170px }
+  .acilis .yz p { font-size: 14px; max-width: 185px; margin-top: 10px }
+  .acilis .alt-d { padding: 12px }
+  .acilis .btn { font-size: 17px; min-height: 56px }
+  .acilis .kapat { right: -10px; top: -18px }
+  .af { display: block }
+  .af .sol { display: none }
+  .mob-har { display: block }
+  .adimlar { justify-content: space-between }
+  .adimlar .c { gap: 6px }
+  .adimlar .c i { width: 36px }
+  .adimlar .n b { font-size: 22px }
+  .af .sag-a h3.b { font-size: 20px }
+  .dugmeler2 { grid-template-columns: 110px 1fr; gap: 10px; margin-top: 14px }
+  .dugmeler2 .btn { padding: 8px 14px; font-size: 16px }
+  .dugmeler2.ters { grid-template-columns: 1fr }
+  .dugmeler2.ters .btn:first-child { order: 2 }
+  .ozet { padding: 6px 16px }
+  .ozet li { grid-template-columns: 18px 112px 1fr; min-height: 42px }
+  .oneri [role=option] { font-size: 16px }
+  .hs { height: 470px }
+  #sohbet { inset: 0; width: auto; height: auto; border-radius: 0; z-index: 60 }
+  #sohbet header { padding-top: calc(12px + env(safe-area-inset-top)) }
+  #sohbet header button { display: grid }
+  #sohbet .orta .fibo-k { height: min(380px, 92%) }
+  #sohbet .alt-k { margin-bottom: calc(34px + env(safe-area-inset-bottom)) }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #sohbet { right: 24px; z-index: 60 }
+  #sohbet header button { display: grid }
+}
+@media (max-width: 639px) { .secilen b { padding: 0 16px; font-size: 18px; white-space: nowrap } }
