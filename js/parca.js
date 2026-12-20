@@ -18,7 +18,7 @@ const btn = (t, { git, is, sinif = '', ikon = 'arrow', ek = '' } = {}) => {
   return git ? `<a class="btn ${sinif}" href="#${git}" ${ek}>${ic}</a>` : `<button type="button" class="btn ${sinif}" ${is ? `data-is="${is}"` : ''} ${ek}>${ic}</button>`;
 };
 /* Ayakta duran Fibo: dokununca / üzerine gelince küçük bir hareket yapar */
-const OYUN = { router: 'zipla', kosan: 'kos', gamer: 'sallan', apartman: 'zipla', kablo: 'parla', destek: 'sallan', ucan: 'suzul', kurumsal: 'zipla', soru: 'sallan', hediye: 'zipla' };
+const OYUN = { router: 'zipla', kosan: 'kos', gamer: 'sallan', apartman: 'zipla', kablo: 'parla', destek: 'sallan', airfiber: 'suzul', wdsl: 'zipla', plus: 'kos', adsl: 'zipla', vdsl: 'zipla', kampanya: 'zipla', kopuk: 'sallan', kurumsal: 'zipla', soru: 'sallan', hediye: 'zipla' };
 const fibo = (ad, sinif = '', hizli = false) => `<button type="button" class="fibo-k ${sinif}" data-oyun="${OYUN[ad]}" aria-label="Fibo" tabindex="-1"><img class="fibo" src="img/fibo-${ad}.webp" alt="Broadmax maskotu Fibo" ${hizli ? '' : 'loading="lazy"'}></button>`;
 /* Kartın kenarında oturan Fibo: el sallar, şifre yazarken gözlerini kapatır */
 const oturan = () => `<button type="button" class="otur" data-otur aria-label="Fibo’ya el salla"><img class="normal" src="img/otur.webp" alt=""><span class="el"></span><span class="gul"></span><img class="goz" src="img/otur-goz.webp" alt=""></button>`;

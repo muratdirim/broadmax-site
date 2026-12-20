@@ -47,7 +47,9 @@
   .giris .not { font-size: 14px; max-width: 54%; margin-top: 14px; line-height: 1.55 }
   .giris.kr h1 { font-size: clamp(26px, 7.5vw, 38px) }
   .giris .fibo-k, .giris.alt .fibo-k { height: 216px; left: 79%; bottom: 8px }
-  .giris .fibo-k.ucan { height: 190px; bottom: 30px }
+  .giris .fibo-k:has([src*=wdsl], [src*=plus], [src*=adsl]) { height: 198px }
+  .giris .fibo-k.ucan { height: 168px; bottom: 34px; left: 75% }
+  .giris.kr .fibo-k:has([src*=kampanya]) { height: 178px; left: 81% }
   .giris.fmx .ic { min-height: 334px; padding-top: 30px }
   .giris.fmx .ust-s { padding: 0; display: block }
   .giris.fmx .ust-s img { width: 196px }

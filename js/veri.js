@@ -3,7 +3,7 @@ window.V = {
  "paket": {
   "wdsl": {
    "ad": "WDSL",
-   "fibo": "fibo-router",
+   "fibo": "fibo-wdsl",
    "baslik": "Premium ve Elite Paketler",
    "alt": "Premium - Elite paketlerimizle hızlı ve ekonomik internet deneyimini yaşayın.",
    "sek": [
@@ -338,7 +338,7 @@ window.V = {
   },
   "plus": {
    "ad": "Plus İnternet",
-   "fibo": "fibo-kosan",
+   "fibo": "fibo-plus",
    "baslik": "Plus Paketler",
    "alt": "Plus paketlerimizle hızlı ve ekonomik internet deneyimini yaşayın.",
    "sek": [
@@ -852,7 +852,7 @@ window.V = {
   },
   "adsl": {
    "ad": "ADSL",
-   "fibo": "fibo-kablo",
+   "fibo": "fibo-adsl",
    "baslik": "ADSL Paketler",
    "alt": "ADSL teknolojisi ile hesaplı internet",
    "sek": [
@@ -999,7 +999,7 @@ window.V = {
   },
   "vdsl": {
    "ad": "VDSL",
-   "fibo": "fibo-destek",
+   "fibo": "fibo-vdsl",
    "baslik": "VDSL Paketler",
    "alt": "VDSL hizmeti olan her yerde hızlı internet erişimi.",
    "sek": [
@@ -1097,7 +1097,7 @@ window.V = {
   },
   "airfiber": {
    "ad": "Airfiber",
-   "fibo": "fibo-ucan",
+   "fibo": "fibo-airfiber",
    "baslik": "Airfiber Paketleri",
    "alt": "Yüksek hızlı internet için hemen başvurun.",
    "sek": [
