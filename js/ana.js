@@ -11,8 +11,8 @@ function sayfaAc() {
     if (!pen && scrollY < 300) PENCERE.acilis();
   }, 900);
 }
-/* açılış penceresi ziyaret başına bir kez */
-function gorduMu() { try { const g = sessionStorage.acilis; sessionStorage.acilis = 1; return g; } catch { return false; } }
+/* açılış penceresi: siteye girişte ve yenilemede açılır; site içinden ana sayfaya dönünce ya da geri tuşuyla açılmaz */
+function gorduMu() { const n = performance.getEntriesByType('navigation')[0]?.type; return n === 'back_forward' || (n !== 'reload' && document.referrer.startsWith(location.origin) && document.referrer !== location.href); }
 addEventListener('pageshow', e => { if (e.persisted) menuKapat(); });
 
 /* ---- menüler ---- */
