@@ -1,6 +1,14 @@
 /* Fibo'nun sürprizleri. Kural: kısa, bir kez, kullanıcı bir şey yapınca; kendi kendine dönüp durmaz. */
 function oynat(el, sinif, sure) { if (!el || azHareket.matches || el.classList.contains(sinif)) return; el.classList.add(sinif); setTimeout(() => el.classList.remove(sinif), sure); }
-function elSalla(o) { if (!o || azHareket.matches || o.classList.contains('salla') || o.classList.contains('gizle')) return; o.classList.add('salla'); setTimeout(() => o.classList.remove('salla'), 3600); }
+/* El sallama: [kare, süre]. Kol kalkar, üç kez sallanır, iner; Fibo gülümser. */
+const EL = [[1, 70], [2, 70], [3, 70], [4, 70], ...Array(3).fill([[5, 150], [6, 60], [7, 170], [6, 60]]).flat(), [4, 80], [3, 75], [2, 75], [1, 85], ['gul', 450]];
+const elGorsel = ['otur-el', 'otur-gul'].map(a => Object.assign(new Image(), { src: `img/${a}.webp` }).decode().catch(() => {}));
+function elDur(o) { clearTimeout(o.elSaat); o.classList.remove('salla'); delete o.dataset.k; }
+async function elSalla(o) {
+  if (!o || azHareket.matches || o.classList.contains('salla') || o.classList.contains('gizle')) return;
+  o.classList.add('salla'); await Promise.all(elGorsel); let i = 0;
+  (function kare() { if (!o.classList.contains('salla')) return; if (i === EL.length) return elDur(o); const [k, s] = EL[i++]; o.dataset.k = k; o.elSaat = setTimeout(kare, s); })();
+}
 const fiboKart = e => $('.otur', e.closest?.('[data-fibokart]') || document.createElement('i'));
 
 /* fare: kartın üzerine gelince el sallar, ayaktaki Fibo'lar oynar */
@@ -24,7 +32,7 @@ const dokunmatik = matchMedia('(hover: none)');
 function fiboIzle(kok) { if (dokunmatik.matches) $$('.otur,[data-oyun]', kok).forEach(f => gorunce.observe(f)); else if (kok.tagName === 'DIALOG') setTimeout(() => elSalla($('.otur', kok)), 500); }
 
 /* şifre yazılırken gözlerini kapatır; şifre gösterilince açar */
-function gozKapat(i) { const o = fiboKart(i); if (!o) return; const k = i === document.activeElement && i.type === 'password'; if (k) o.classList.remove('salla'); o.classList.toggle('gizle', k); }
+function gozKapat(i) { const o = fiboKart(i); if (!o) return; const k = i === document.activeElement && i.type === 'password'; if (k) elDur(o); o.classList.toggle('gizle', k); }
 document.addEventListener('focusin', e => { if (e.target.closest?.('[data-tur=sifre]') && e.target.matches('input')) gozKapat(e.target); });
 document.addEventListener('focusout', e => { if (e.target.closest?.('[data-tur=sifre]') && e.target.matches('input')) fiboKart(e.target)?.classList.remove('gizle'); });
 

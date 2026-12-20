@@ -21,7 +21,7 @@ const btn = (t, { git, is, sinif = '', ikon = 'arrow', ek = '' } = {}) => {
 const OYUN = { router: 'zipla', kosan: 'kos', gamer: 'sallan', apartman: 'zipla', kablo: 'parla', destek: 'sallan', ucan: 'suzul', kurumsal: 'zipla', soru: 'sallan', hediye: 'zipla' };
 const fibo = (ad, sinif = '', hizli = false) => `<button type="button" class="fibo-k ${sinif}" data-oyun="${OYUN[ad]}" aria-label="Fibo" tabindex="-1"><img class="fibo" src="img/fibo-${ad}.webp" alt="Broadmax maskotu Fibo" ${hizli ? '' : 'loading="lazy"'}></button>`;
 /* Kartın kenarında oturan Fibo: el sallar, şifre yazarken gözlerini kapatır */
-const oturan = () => `<button type="button" class="otur" data-otur aria-label="Fibo’ya el salla"><img class="govde" src="img/otur-govde.webp" alt=""><img class="normal" src="img/otur.webp" alt=""><span class="kol"><img class="el" src="img/otur-el.webp" alt=""><img src="img/otur-kol.webp" alt=""></span><img class="goz" src="img/otur-goz.webp" alt=""></button>`;
+const oturan = () => `<button type="button" class="otur" data-otur aria-label="Fibo’ya el salla"><img class="normal" src="img/otur.webp" alt=""><span class="el"></span><span class="gul"></span><img class="goz" src="img/otur-goz.webp" alt=""></button>`;
 
 const sekmeler = (ad, secili, { id, koyu, cok } = {}) => `<div class="sekme ${koyu ? 'koyu' : ''} ${cok ? 'cok' : ''}" role="tablist" data-sekme="${id}">${ad.map(a => `<button type="button" role="tab" aria-selected="${a === secili}" tabindex="${a === secili ? 0 : -1}">${a}</button>`).join('')}</div>`;
 const onayIsareti = (ikon = 'check', sari) => `<div class="onay ${sari ? 'sari' : ''}"><span>${ik(ikon)}</span></div>`;
@@ -61,7 +61,7 @@ function ustMenu(yol) {
     <div class="dil"><button type="button" aria-current="true" data-is="tr">TR</button><button type="button" data-is="en">EN</button></div></nav>`;
 }
 const altbilgi = () => `<footer>${kanat('yesil')}<div class="ic"><div class="sutun">
-  <a class="logo logo-s" href="#bireysel" aria-label="Broadmax ana sayfa"><img src="img/broadmax-beyaz.svg" alt="Broadmax" width="230" height="57" loading="lazy"><span>İnternet!</span></a>
+  <a class="logo logo-s" href="#bireysel" aria-label="Broadmax ana sayfa"><img src="img/broadmax-beyaz.svg" alt="Broadmax" width="230" height="57" loading="lazy"></a>
   <div class="kunye"><h3>${ik('pin')}Mağusa Merkez</h3><p>İsmet İnönü Bulvarı No: 79/B Broadmax Apt. Dumlupınar Mağusa / Kıbrıs</p></div>
   <div class="kunye"><h3>${ik('pin')}Girne</h3><p>Karaoğlanoğlu Cd. Dima Discount Karaoğlanoğlu / Girne 99300</p></div>
   <div class="ilk"><div class="kunye"><h3>${ik('phone')}Çağrı Merkezi</h3><a href="${TELH}">${TEL}</a></div><div class="kunye"><h3>${ik('mail')}E-posta</h3><a href="mailto:${POSTA}">${POSTA}</a></div></div>
