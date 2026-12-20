@@ -1838,17 +1838,26 @@ window.V = {
  "slayt": [
   {
    "img": "hero-magusa",
-   "bas": "İnternet!",
+   "bas": [
+    "Ada genelinde",
+    "hızlı internet"
+   ],
    "metin": "Broadmax, en modern kablosuz teknolojileri kullanan ve ada genelinde hizmet veren internet servis sağlayıcısıdır."
   },
   {
    "img": "hero-mac",
-   "bas": "İnternet!",
+   "bas": [
+    "Maç keyfi",
+    "yarıda kalmaz"
+   ],
    "metin": "Broadmax ev internetiyle maç, film, dizi keyfiniz asla yarıda kalmaz."
   },
   {
    "img": "hero-kurulum",
-   "bas": "Airfiber",
+   "bas": [
+    "Airfiber",
+    "hızlı kurulum"
+   ],
    "metin": "İnternetimiz kadar hızlı kurulumla ev interneti keyfini doyasıya yaşayın!"
   }
  ],

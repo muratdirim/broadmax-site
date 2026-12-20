@@ -6,7 +6,8 @@ const secili = {};   // hangi sayfada hangi sekme açık
 const giris = (a, b, f, { alt = '', zemin = '#fff', sinif = '', ucan } = {}) => `<section class="giris ${alt ? 'alt' : ''} ${sinif}">${kanat()}${kavis(zemin)}<div class="ic"><h1 tabindex="-1">${a} <b>${b}</b></h1>${cizgi()}${alt ? `<p class="not">${alt}</p>` : ''}${fibo(f, ucan ? 'ucan' : 'golgeli', true)}</div></section>`;
 
 /* ---- ana sayfa ---- */
-const hero = () => `<section class="hero" aria-label="Tanıtım"><div class="sahne">${V.slayt.map((s, i) => `<img src="img/${s.img}.webp" alt="" class="${i ? '' : 'ac'}" style="--mx:${[75.5, 78.5, 86][i]}%" ${i ? 'loading="lazy"' : ''}>`).join('')}<div class="isik"></div></div>${kavis()}<img class="tas ac" src="img/hero-magusa-on.webp" alt=""><div class="ic"><img class="logo-b" src="img/broadmax-beyaz.svg" alt="Broadmax" width="330" height="82"><h1 tabindex="-1">${V.slayt[0].bas}</h1>${cizgi()}<p class="soz" aria-live="polite">${V.slayt[0].metin}</p>${btn('Hemen Başvur', { is: 'hemen' })}
+const slaytBas = i => `${V.slayt[i].bas[0]} <b>${V.slayt[i].bas[1]}</b>`;
+const hero = () => `<section class="hero" aria-label="Tanıtım"><div class="sahne">${V.slayt.map((s, i) => `<img src="img/${s.img}.webp" alt="" class="${i ? '' : 'ac'}" style="--mx:${[75.5, 78.5, 86][i]}%" ${i ? 'loading="lazy"' : ''}>`).join('')}<div class="isik"></div></div>${kavis()}<img class="tas ac" style="--mx:75.5%" src="img/hero-magusa-on.webp" alt=""><div class="ic"><h1 tabindex="-1">${slaytBas(0)}</h1>${cizgi()}<p class="soz" aria-live="polite">${V.slayt[0].metin}</p>${btn('Hemen Başvur', { is: 'hemen' })}
   <div class="kontrol"><div class="nokta">${V.slayt.map((_, i) => `<button type="button" data-slayt="${i}" aria-label="${i + 1}. görsel" aria-current="${!i}"></button>`).join('')}</div><button type="button" class="ok" data-slayt="geri" aria-label="Önceki görsel">${ik('back')}</button><button type="button" class="ok" data-slayt="ileri" aria-label="Sonraki görsel">${ik('arrow')}</button></div></div></section>`;
 const anaKart = s => V.ana[s].map(p => kart(p, p.sure.replace('Aylık', 'Ay'))).join('');
 const hesabim = () => `<section class="hesap">${kanat('yesil')}<div class="ic"><div><h2>Broadmax Hesabım <span>ile daha fazlasını yapın</span></h2>${cizgi()}<div class="satir"><img class="qr" src="img/qr.webp" alt="online.broadmax.net QR kodu" width="196" height="196" loading="lazy">${btn('online.broadmax.net', { git: 'online', sinif: 'siyah' })}</div></div><img class="tel" src="img/hesabim.webp" alt="Broadmax Hesabım uygulaması" width="930" height="1120" loading="lazy"></div></section>`;
@@ -107,7 +108,7 @@ document.addEventListener('keydown', e => {
 let slayt = 0, slaytSaat, tur = 0;
 function slaytGit(i) {
   const h = $('.hero'); if (!h) return slaytDur(); const n = V.slayt.length; i = (i + n) % n; if (i === slayt) return; slayt = i;
-  $$('.sahne img', h).forEach((g, j) => { g.loading = 'eager'; g.classList.toggle('ac', j === i); }); $('.tas', h).classList.toggle('ac', !i); $$('.nokta button', h).forEach((b, j) => b.setAttribute('aria-current', j === i)); $('h1', h).textContent = V.slayt[i].bas; $('.soz', h).textContent = V.slayt[i].metin;
+  $$('.sahne img', h).forEach((g, j) => { g.loading = 'eager'; g.classList.toggle('ac', j === i); }); $('.tas', h).classList.toggle('ac', !i); $$('.nokta button', h).forEach((b, j) => b.setAttribute('aria-current', j === i)); $('h1', h).innerHTML = slaytBas(i); $('.soz', h).textContent = V.slayt[i].metin;
   const s = $('.sahne', h); s.classList.remove('gec'); void s.offsetWidth; s.classList.add('gec');
 }
 function slaytDur() { clearInterval(slaytSaat); slaytSaat = 0; }
