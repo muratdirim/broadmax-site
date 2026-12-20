@@ -27,6 +27,8 @@ main:focus, h1:focus { outline: 0 }
 .ik { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; flex: none }
 .kavis { position: absolute; left: 0; bottom: -2px; width: 100%; max-width: none; height: clamp(26px, 4.86vw, 90px); pointer-events: none }
 .cizgi { display: block; height: auto; color: var(--g); margin-top: 6px }
+picture { display: contents }
+picture > source { display: none }
 .kanat { position: absolute; pointer-events: none; max-width: none }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 8px 26px; border-radius: 14px; background: var(--g); color: var(--ink); font-weight: 600; line-height: 1.2; text-align: center; transition: background .2s, transform .2s var(--yay) }

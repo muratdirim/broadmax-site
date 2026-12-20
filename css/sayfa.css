@@ -59,7 +59,7 @@
 .sahne { position: absolute; inset: 0; overflow: hidden }
 .sahne img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; opacity: 0; transition: opacity .9s }
 /* Fibo ayrı katman: beyaz kavisin önünde durur, ayakkabıları ve ışık dalgaları aşağı taşar */
-.sahne img:first-child, .hero .tas { height: calc(100% + var(--tas)); inset: 0 0 auto }
+.sahne .ilk, .hero .tas { height: calc(100% + var(--tas)); inset: 0 0 auto }
 .hero .tas { position: absolute; width: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; opacity: 0; transition: opacity .9s; pointer-events: none; -webkit-mask-image: linear-gradient(#000 calc(100% - 70px), transparent); mask-image: linear-gradient(#000 calc(100% - 70px), transparent) }
 .hero .tas.ac { opacity: 1 }
 .sahne img.ac { opacity: 1 }
@@ -211,7 +211,7 @@
 
 /* ---------- kurumsal ---------- */
 .kur { display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 60px; align-items: center }
-.kur > img { width: 100% }
+.kur > picture img { width: 100% }
 .ustbas { font-weight: 600; color: var(--gd); letter-spacing: .06em }
 .kur h2 { font-size: 42px }
 .kur .cizgi { width: 300px }
@@ -281,7 +281,7 @@
 .mesaj .son { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: start }
 .harita { position: relative; margin-top: 50px; border-radius: 32px; overflow: hidden; background: #8CD9EC; height: 550px }
 .harita .tas { position: absolute; width: max(100%, 1244px); aspect-ratio: 1424/630; left: 50%; top: 50%; transform: translate(-50%, -50%) }
-.harita .tas > img { width: 100%; height: 100%; max-width: none }
+.harita .tas > picture img { width: 100%; height: 100%; max-width: none }
 .pim { position: absolute; left: 50.2%; top: 46.4%; width: 56px; height: 56px; margin: -28px; border-radius: 50% }
 .pim::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 3px solid var(--gd); animation: dalga 1.6s ease-out 3 both }
 @keyframes dalga { from { transform: scale(.6); opacity: 1 } to { transform: scale(1.8); opacity: 0 } }

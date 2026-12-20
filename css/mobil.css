@@ -63,7 +63,7 @@
   /* ana sayfa */
   .hero { height: auto }
   .hero .tas { height: 372px; object-position: var(--mx, 75%) 50%; -webkit-mask-image: linear-gradient(#000 78%, transparent 99%); mask-image: linear-gradient(#000 78%, transparent 99%) }
-  .sahne img:first-child { height: 100% }
+  .sahne .ilk { height: 100% }
   .sahne { position: relative; height: 372px; inset: auto }
   .sahne img { object-position: var(--mx, 75%) 50% }
   .sahne::after { background: linear-gradient(#0D120B00 56%, var(--dark) 99%) }
@@ -292,7 +292,7 @@
   .hucre { max-width: 400px }
   .sahne, .hero .tas { height: 460px }
   .giris h1 { font-size: 46px }
-  .kur > img, .dedike img { max-width: 560px }
+  .kur > picture img, .dedike img { max-width: 560px }
   .afis .fibo-k { height: 420px; left: 72% }
   .afis .buyuk { font-size: 120px }
   .oz { grid-template-columns: 1fr }

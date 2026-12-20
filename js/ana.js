@@ -7,13 +7,16 @@ function sayfaAc() {
   document.title = s ? (yol === 'bireysel' ? s[0] : s[0] + ' | Broadmax') : 'Sayfa bulunamadı | Broadmax';
   if (!ilk) { scrollTo({ top: 0, behavior: 'instant' }); $('#sayfa h1')?.focus({ preventScroll: true }); }
   slaytBasla(); fiboIzle($('#sayfa'));
-  if (ilk && yol === 'bireysel') setTimeout(() => { if (simdikiYol === 'bireysel' && !pen && scrollY < 300) PENCERE.acilis(); }, 900);
+  if (ilk && yol === 'bireysel') setTimeout(async () => {   // önce ana görsel iner, pencere görseli hazır olunca açılır
+    await Promise.race([Promise.all($$('.hero img[fetchpriority]').map(g => g.decode().catch(() => {}))).then(() => { const d = document.createElement('div'); d.innerHTML = acilisGor(); return $('img', d).decode(); }).catch(() => {}), new Promise(r => setTimeout(r, 3500))]);
+    if (simdikiYol === 'bireysel' && !pen && scrollY < 300) PENCERE.acilis();
+  }, 900);
 }
 addEventListener('hashchange', sayfaAc);
 
 /* ---- menüler ---- */
 const megaD = () => $('[data-is=mega]'), mobD = () => $('[data-is=mobilmenu]');
-function mega(ac) { const m = $('#mega'); if (!m) return; m.classList.toggle('ac', ac); megaD().setAttribute('aria-expanded', ac); }
+function mega(ac) { const m = $('#mega'); if (!m) return; if (ac) indir(m); m.classList.toggle('ac', ac); megaD().setAttribute('aria-expanded', ac); }
 function mobilMenu(ac) { const m = $('#mobil-menu'), d = mobD(); if (!m || m.classList.contains('ac') === ac) return; m.classList.toggle('ac', ac); d.setAttribute('aria-expanded', ac); d.setAttribute('aria-label', ac ? 'Menüyü kapat' : 'Menü'); d.innerHTML = ik(ac ? 'close' : 'menu'); document.documentElement.classList.toggle('kilit', ac); }
 function menuKapat() { mega(false); mobilMenu(false); }
 let megaSaat;

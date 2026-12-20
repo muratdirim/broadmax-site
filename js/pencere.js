@@ -28,7 +28,7 @@ const PENCERE = {
     const p = V.paket.airfiber, l = p.sek.flatMap(s => p.p[s].map(x => `Broadmax - ${x.ad} - ${ayAdi(s)}`));
     pencere('Airfiber Başvurusu', `<form class="form" novalidate data-form="basvuru"><div class="iki">${KADI()}${alan({ ad: 'Telefon', tur: 'tel', yer: '05** *** ** **', ikon: 'phone' })}${KMAIL()}${KSEHIR()}${alan({ ad: 'Apartman Adı', ikon: 'building' })}${alan({ ad: 'Daire No', tur: 'daire', ikon: 'layers' })}</div>${alan({ ad: 'Paket Tipi', et: 'Paket Tipi', tur: 'sec', ikon: 'wifi', secenek: l, deger: d.paket || l[0] })}<div class="iki">${guvenlik()}${gonder('Hemen Başvur')}</div></form>`);
   },
-  acilis: () => pencereAc(`<div class="gor"><img src="img/acilis-girne.webp" alt="Fibo, Girne Limanı’nda"><div class="yz"><img src="img/broadmax-beyaz.svg" alt="Broadmax" width="170" height="42"><div class="dev">Airfiber</div><h2>Apartmanınızda<br>Airfiber var!</h2>${cizgi()}<p>Yüksek hızlı internet için hemen başvurun.</p></div></div><div class="alt-d">${btn('Hemen Başvur', { sinif: 'tam', is: 'airfiber' })}</div>`, 'acilis'),
+  acilis: () => pencereAc(`<div class="gor">${acilisGor()}<div class="yz"><img src="img/broadmax-beyaz.svg" alt="Broadmax" width="170" height="42"><div class="dev">Airfiber</div><h2>Apartmanınızda<br>Airfiber var!</h2>${cizgi()}<p>Yüksek hızlı internet için hemen başvurun.</p></div></div><div class="alt-d">${btn('Hemen Başvur', { sinif: 'tam', is: 'airfiber' })}</div>`, 'acilis'),
   airfiber: () => { af = { adim: 1 }; pencere('Airfiber Başvurusu', '<div class="af" data-af></div>', { sinif: 'airf' }); afCiz(); }
 };
 
@@ -72,7 +72,7 @@ document.addEventListener('keydown', e => {
 const HIP = 'Haritada bir noktaya dokunun; yakındaki apartmanlar işaretlenir.';
 function haritaAc() {
   const u = $('[data-haruyari]', pen); af.bolge = degeri($('[data-alan="Bölge"]', pen)); u.classList.toggle('hatali', !af.bolge); if (!af.bolge) return;
-  const hs = `<div class="hs"><button type="button" class="zemin" aria-label="Harita: ${esc(af.bolge)}"><img src="img/harita-yakin.webp" alt=""></button><div class="bilgi" role="status">${af.bolge}</div><button type="button" class="hk" data-is="haritakapat" aria-label="Haritayı kapat">${ik('close')}</button><div data-igne></div></div>`;
+  const hs = `<div class="hs"><button type="button" class="zemin" aria-label="Harita: ${esc(af.bolge)}">${resim('harita-yakin', { hizli: 1 })}</button><div class="bilgi" role="status">${af.bolge}</div><button type="button" class="hk" data-is="haritakapat" aria-label="Haritayı kapat">${ik('close')}</button><div data-igne></div></div>`;
   if (getComputedStyle($('.af .sol', pen)).display === 'none') { $('[data-afic]', pen).innerHTML = `<p class="a" style="margin:0 0 12px">${HIP}</p>${hs}`; pen.scrollTop = 0; } else $('.af .sol', pen).innerHTML = hs + `<p style="font-size:12px;margin-top:10px">${HIP}</p>`;
 }
 function haritaKapat() { if ($('[data-afic] .hs', pen)) afCiz(); else $('.af .sol', pen).outerHTML = afSol(); }

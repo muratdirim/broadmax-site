@@ -2,15 +2,18 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <title>Broadmax İnternet</title>
 <meta name="description" content="Broadmax, en modern kablosuz teknolojileri kullanan ve ada genelinde hizmet veren internet servis sağlayıcısıdır.">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D120B">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<script>
+if (/^(#bireysel)?$/.test(location.hash)) for (const g of ["hero-magusa", "hero-magusa-on"]) document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "image", type: "image/avif", fetchPriority: "high", imageSizes: "(max-width:767px) 560px, (max-width:1023px) 1075px, max(100vw, 1860px)", imageSrcset: [900, 1540, 2200].map(w => `img/${g}-${w}.avif ${w}w`).join(", ") }));
+</script>
 <link rel="stylesheet" href="css/temel.css">
 <link rel="stylesheet" href="css/sayfa.css">
 <link rel="stylesheet" href="css/mobil.css">
@@ -24,6 +27,7 @@
 <div id="yuzen"></div>
 <div id="bildirim" role="status" aria-live="polite"></div>
 <script src="js/veri.js"></script>
+<script src="js/gorsel.js"></script>
 <script src="js/parca.js"></script>
 <script src="js/form.js"></script>
 <script src="js/sayfa.js"></script>

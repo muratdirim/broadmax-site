@@ -11,6 +11,15 @@ const ikk = n => `<span class="ikon-k">${ik(n)}</span>`;
 /* Logodaki kanat yaprağı gibi incelen çizgi */
 const cizgi = () => '<svg class="cizgi" viewBox="0 -3 100 10" aria-hidden="true"><path fill="currentColor" d="M0 5.500C30 .55 68-1.375 100 .66 70 2.310 35 4.125 0 5.500Z"/></svg>';
 const kavis = (renk = '#fff') => `<svg class="kavis" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="${renk}" d="M0 70C520 70 1080 43 1440 0V70Z"/></svg>`;
+/* Görsel: tarayıcı ekrana uyan boyu ve AVIF / WebP'den bildiğini seçer. boy = ekranda kapladığı genişlik.
+   hizli: hemen ve öncelikli iner; sonra: indir() çağrılana kadar inmez; ikisi de yoksa ekrana yaklaşınca iner. */
+const resim = (ad, { boy = '100vw', alt = '', sinif = '', hizli, sonra, ek = '' } = {}) => {
+  const l = GORSEL[ad], d = sonra ? 'data-' : '', k = t => l.length > 1 ? l.map(w => `img/${ad}-${w}.${t} ${w}w`).join(', ') : `img/${ad}-${l[0]}.${t}`, s = l.length > 1 ? `sizes="${boy}"` : '';
+  return `<picture><source type="image/avif" ${d}srcset="${k('avif')}" ${s}><img ${s} ${d}srcset="${k('webp')}" ${d}src="img/${ad}-${l.at(-1)}.webp" alt="${alt}" class="${sinif}" ${hizli ? 'fetchpriority="high"' : sonra ? '' : 'loading="lazy"'} ${ek}></picture>`;
+};
+const acilisGor = () => resim('acilis-girne', { boy: BOY.acilis, alt: 'Fibo, Girne Limanı’nda', hizli: 1 });
+const indir = kok => $$('[data-srcset]', kok).forEach(g => { g.srcset = g.dataset.srcset; if (g.dataset.src) g.src = g.dataset.src; g.removeAttribute('data-srcset'); g.removeAttribute('data-src'); });
+const BOY = { hero: '(max-width:767px) 560px, (max-width:1023px) 1075px, max(100vw, 1860px)', fibo: '(max-width:1023px) 200px, 400px', acilis: '(max-width:1023px) 330px, 986px' };
 const kanat = (r = 'beyaz') => `<img class="kanat" src="img/kanat-${r}.webp" alt="" loading="lazy">`;
 /* Tıklama: ac = pencere aç, git = sayfaya git */
 const btn = (t, { git, is, sinif = '', ikon = 'arrow', ek = '' } = {}) => {
@@ -19,9 +28,9 @@ const btn = (t, { git, is, sinif = '', ikon = 'arrow', ek = '' } = {}) => {
 };
 /* Ayakta duran Fibo: dokununca / üzerine gelince küçük bir hareket yapar */
 const OYUN = { router: 'zipla', kosan: 'kos', gamer: 'sallan', apartman: 'zipla', kablo: 'parla', destek: 'sallan', airfiber: 'suzul', wdsl: 'parla', plus: 'zipla', adsl: 'parla', vdsl: 'parla', kampanya: 'zipla', kopuk: 'sallan', kurumsal: 'zipla', soru: 'sallan', hediye: 'zipla' };
-const fibo = (ad, sinif = '', hizli = false) => `<button type="button" class="fibo-k ${sinif}" data-oyun="${OYUN[ad]}" aria-label="Fibo" tabindex="-1"><img class="fibo" src="img/fibo-${ad}.webp" alt="Broadmax maskotu Fibo" ${hizli ? '' : 'loading="lazy"'}></button>`;
+const fibo = (ad, sinif = '', hizli = false) => `<button type="button" class="fibo-k ${sinif}" data-oyun="${OYUN[ad]}" aria-label="Fibo" tabindex="-1">${resim('fibo-' + ad, { boy: BOY.fibo, sinif: 'fibo', alt: 'Broadmax maskotu Fibo', hizli })}</button>`;
 /* Kartın kenarında oturan Fibo: el sallar, şifre yazarken gözlerini kapatır */
-const oturan = () => `<button type="button" class="otur" data-otur aria-label="Fibo’ya el salla"><img class="normal" src="img/otur.webp" alt=""><span class="el"></span><span class="gul"></span><img class="goz" src="img/otur-goz.webp" alt=""></button>`;
+const oturan = () => `<button type="button" class="otur" data-otur aria-label="Fibo’ya el salla">${resim('otur', { sinif: 'normal', hizli: 1 })}<span class="el"></span><span class="gul"></span>${resim('otur-goz', { sinif: 'goz' })}</button>`;
 
 const sekmeler = (ad, secili, { id, koyu, cok } = {}) => `<div class="sekme ${koyu ? 'koyu' : ''} ${cok ? 'cok' : ''}" role="tablist" data-sekme="${id}">${ad.map(a => `<button type="button" role="tab" aria-selected="${a === secili}" tabindex="${a === secili ? 0 : -1}">${a}</button>`).join('')}</div>`;
 const onayIsareti = (ikon = 'check', sari) => `<div class="onay ${sari ? 'sari' : ''}"><span>${ik(ikon)}</span></div>`;
@@ -52,7 +61,7 @@ function ustMenu(yol) {
   <nav class="nav" aria-label="Ana menü"><div class="ic"><a class="logo" href="#bireysel" aria-label="Broadmax ana sayfa"><img src="img/broadmax-beyaz.svg" alt="Broadmax" width="160" height="40"></a>
     <ul class="liste">${MENU.map(([t, y]) => `<li>${y ? `<a class="${akt(y)}" href="#${y}" ${simdi(y)}>${t}</a>` : `<button type="button" class="${akt(null)}" data-is="mega" aria-expanded="false" aria-controls="mega">${t}${ik('chevron')}</button>`}</li>`).join('')}</ul>
     <div class="sag">${btn('Airfiber Başvuru', { sinif: 'cam', is: 'airfiber', ikon: null })}${btn('Online İşlemler', { git: 'online', ikon: null })}</div></div>
-    <div class="mega" id="mega"><div><h2>Paketler</h2><ul>${PAKET.map(([t, i, y]) => `<li><a href="#${y}" class="${y === yol ? 'secili' : ''}" ${simdi(y)}>${ikk(i)}${y === 'fibermax' ? '<img class="f" src="img/fibermax.svg" alt="Fibermax" width="122" height="34">' : t}${ik('arrow')}</a></li>`).join('')}</ul></div><div class="yan-g">${kanat()}<img class="fibo" src="img/fibo-kosan.webp" alt="" loading="lazy"></div></div></nav>
+    <div class="mega" id="mega"><div><h2>Paketler</h2><ul>${PAKET.map(([t, i, y]) => `<li><a href="#${y}" class="${y === yol ? 'secili' : ''}" ${simdi(y)}>${ikk(i)}${y === 'fibermax' ? '<img class="f" src="img/fibermax.svg" alt="Fibermax" width="122" height="34">' : t}${ik('arrow')}</a></li>`).join('')}</ul></div><div class="yan-g">${kanat()}${resim('fibo-kosan', { boy: '320px', sinif: 'fibo', sonra: 1 })}</div></div></nav>
   <div class="mobil-ust"><a class="logo" href="#bireysel" aria-label="Broadmax ana sayfa"><img src="img/broadmax-beyaz.svg" alt="Broadmax" width="136" height="34"></a>
     <button type="button" class="k" data-is="fiber" aria-label="Fiber hız sorgulama">${ik('search')}</button><a class="k y" href="#online" aria-label="Online İşlemler">${ik('user')}</a><button type="button" class="k" data-is="mobilmenu" aria-label="Menü" aria-expanded="false" aria-controls="mobil-menu">${ik('menu')}</button></div>
   <nav class="mobil-menu" id="mobil-menu" aria-label="Mobil menü">${kanat()}<ul class="ana-l">${MENU.map(([t, y]) => y ? `<li><a class="s ${akt(y)}" href="#${y}" ${simdi(y)}>${t}${ik('arrow')}</a></li>` : `<li><button type="button" class="s" data-is="altmenu" aria-expanded="${pk}" aria-controls="alt-menu">${t}<span class="ak"></span></button><div class="alt-menu ${pk ? 'ac' : ''}" id="alt-menu"><ul>${PAKET.map(([p, i, a]) => `<li><a href="#${a}" ${simdi(a)}>${ikk(i)}${a === 'fibermax' ? '<img src="img/fibermax-beyaz.svg" alt="Fibermax" width="96" height="27">' : p}</a></li>`).join('')}</ul></div></li>`).join('')}</ul>
