@@ -8,7 +8,7 @@ function sayfaAc() {
   $('#yuzen').hidden = !!tek; slaytBasla(); fiboIzle($('#sayfa'));
   if (simdikiYol === 'bireysel' && !gorduMu()) setTimeout(async () => {   // önce ana görsel iner, pencere görseli hazır olunca açılır
     await Promise.race([Promise.all($$('.hero img[fetchpriority]').map(g => g.decode().catch(() => {}))).then(() => { const d = document.createElement('div'); d.innerHTML = acilisGor(); return $('img', d).decode(); }).catch(() => {}), new Promise(r => setTimeout(r, 3500))]);
-    if (!pen && scrollY < 300) PENCERE.acilis();
+    if (!pen) PENCERE.acilis();   // sayfanın neresinde olursa olsun
   }, 900);
 }
 /* açılış penceresi: siteye girişte ve yenilemede açılır; site içinden ana sayfaya dönünce ya da geri tuşuyla açılmaz */
