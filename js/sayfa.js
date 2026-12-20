@@ -25,7 +25,7 @@ const tumYol = s => s === 'Wireless' ? 'wdsl' : s.toLowerCase();
 const kartlar = (ps, s, id, ek = '') => `<div class="kartlar ${ek}" data-kartlar="${id}">${ps.map(p => kart(p, s)).join('')}</div>`;
 function paket(key) {
   const p = V.paket[key], s = secili[key] ||= p.sek[0], iki = p.p[s].length === 2, sek = sekmeler(p.sek, s, { id: key, cok: p.sek.length > 5 });
-  const bas = giris(p.ad, 'Paketleri', p.fibo.slice(5), { alt: p.giris, zemin: iki ? '#EEF6E4' : '#fff', ucan: key === 'airfiber' });
+  const bas = giris(p.ad, 'Paketleri', p.fibo.slice(5), { alt: p.giris, zemin: iki ? '#EEF6E4' : '#fff', ucan: key === 'airfiber' || key === 'wdsl' });
   if (iki) return bas + `<section class="bolum gl yanli"><div class="ic"><div class="yan"><div class="yazi"><h2>${p.baslik}</h2><p>${p.alt}</p>${sek}</div>${kartlar(p.p[s], s, key)}</div>${notu()}</div></section>`;
   return bas + `<section class="bolum acik">${kanat('yesil')}<div class="ic"><div class="ust-b"><h2 class="bas">${p.baslik}</h2><p>${p.alt}</p>${sek}</div>${kartlar(p.p[s], s, key)}${notu()}</div></section>`;
 }

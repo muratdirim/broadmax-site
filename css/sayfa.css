@@ -44,7 +44,8 @@
 .giris .not { margin-top: 22px; max-width: 640px; font-size: 18px; line-height: 1.6; color: #DCE8CF }
 .giris .fibo-k { position: absolute; left: 81.25%; bottom: 14px; height: 352px; transform: translateX(-50%); z-index: 2 }
 .giris.alt .fibo-k { height: 408px }
-.giris .fibo-k.ucan { height: 318px; bottom: 54px }
+.giris .fibo-k.ucan { height: 340px; bottom: 38px }
+.giris.alt .fibo-k.ucan { height: 340px; bottom: 62px }
 .giris.fmx { height: 580px }
 .giris.fmx .fibo-k { height: 420px }
 .giris.fmx h1 { padding-top: 20px }
