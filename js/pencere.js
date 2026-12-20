@@ -16,8 +16,13 @@ const doluMu = d => $$('input:not([type=checkbox]):not([type=hidden]),textarea',
 function pencereKapat(sessiz) { if (!pen) return; if (sessiz !== true && history.state?.pen) history.back(); document.body.style.paddingRight = ''; listeKapat(); document.body.append($('#bildirim')); const d = pen; pen = null; d.close(); d.remove(); if (acan?.isConnected) acan.focus({ preventScroll: true }); }
 const pencere = (bas, ic, { sinif, yan = '' } = {}) => pencereAc(`${oturan()}<div class="bas-s"><h2>${bas}</h2>${yan}</div>${cizgi()}<div class="govde-p">${ic}</div>`, sinif);
 const gonder = (t, ikon = 'arrow', s = '') => `<button class="btn ${s}">${t}${ikon ? ik(ikon) : ''}</button>`;
-const alindi = (t = V.alindi) => `<div class="sonuc">${onayIsareti()}<h3>Başvurunuz alındı!</h3><p>${t}</p>${btn('Kapat', { is: 'kapat', ikon: null, sinif: 'tam' })}</div>`;
-function alindiGoster() { if (pen) { $('.govde-p', pen).innerHTML = alindi(); $('.bas-s img', pen)?.remove(); $('.pen', pen).style.setProperty('--w', '620px'); pen.scrollTop = 0; } else pencere('Hemen Başvur', alindi(), { sinif: 'dar' }).querySelector('.pen').style.setProperty('--w', '620px'); elSalla($('.otur', pen)); $('.sonuc .btn', pen).focus({ preventScroll: true }); }
+/* Formlar henüz sunucuya bağlı değil: alındı denmez, telefon ve bilgilerle doldurulmuş e-posta verilir. Bağlanınca burası değişecek. */
+const ilet = (konu, b) => { const m = Object.entries(b).filter(([a, v]) => a !== 'guvenlik' && v).map(([a, v]) => `${a}: ${v}`).join('\r\n'); return `<div class="sonuc">${onayIsareti('phone', 1)}<h3 tabindex="-1">Bilgileriniz henüz gönderilmedi</h3><p>Online başvuru şu anda kapalı. Bizi arayın ya da bilgilerinizi hazır e-postayla gönderin.</p><div class="dikey">${btn('392 444 01 02', { url: TELH, ikon: 'phone', sinif: 'tam' })}${btn('E-posta ile gönder', { url: `mailto:${POSTA}?subject=${encodeURIComponent(konu)}&body=${encodeURIComponent(m)}`, ikon: 'mail', sinif: 'tam soluk' })}</div></div>`; };
+function iletGoster(f, konu) {
+  const s = $('.secilen', f), ic = ilet(konu, { ...(s && { Paket: $$('span,b', s).map(x => x.textContent).join(' - ') }), ...topla(f) });
+  if (pen) { $('.govde-p', pen).innerHTML = ic; $('.bas-s img', pen)?.remove(); pen.scrollTop = 0; } else pencere(konu, ic, { sinif: 'dar' });
+  $('.pen', pen).style.setProperty('--w', '620px'); $('.sonuc h3', pen).focus({ preventScroll: true });
+}
 
 const PENCERE = {
   hemen: d => $('.pen', pencere('Hemen Başvur', `<form class="form" novalidate data-form="basvuru">${d?.paket ? `<div class="secilen"><span>${esc(d.paket).replace(/(\d+) (Ay|Mbps)/g, '$1&nbsp;$2')}</span><b>${esc(d.fiyat)}</b></div>` : ''}${KADI()}${KTEL()}<p class="kucuk-y">${d?.paket ? V.fmx.not_ : V.not_}</p>${gonder('Şimdi Başvur')}</form>`)).style.setProperty('--w', '620px'),
@@ -47,9 +52,9 @@ function afCiz() {
   if (n === 2) ic = `<div class="sonuc kutulu k ${af.apt.var ? '' : 'sari'}">${onayIsareti(af.apt.var ? 'wifi' : 'timer', !af.apt.var)}<h3 tabindex="-1">Belirttiğiniz apartmanda Airfiber ${af.apt.var ? 'mevcuttur.' : 'çok yakında hizmetinizde.'}</h3></div>` + ikiDugme(btn('Yeni Abonelik Başvurusu Yapın', { is: 'afileri' }), 1);
   if (n === 3) { const k3 = af.kisi || {}; ic = b('İletişim Bilgileri', 'Sizi arayabileceğimiz ad soyad ve cep telefonu numarası.') + `<form class="form" novalidate data-form="af3"><div class="iki">${alan({ ad: 'Ad Soyad', et: 'Ad Soyad', tur: 'ad', ikon: 'user', deger: k3['Ad Soyad'] })}${alan({ ad: 'Tel', et: 'Tel', tur: 'tel', yer: '5XX XXX XX XX', ikon: 'phone', ipucu: V.telx, deger: k3.Tel })}${alan({ ad: 'E-posta', et: 'E-posta', tur: 'mail', ikon: 'mail', deger: k3['E-posta'] })}${alan({ ad: 'Daire No', et: 'Daire No', tur: 'daire', ikon: 'layers', ipucu: 'Başvurduğunuz dairenin numarası.', deger: k3['Daire No'] })}</div>${ikiDugme(gonder('Devam'))}</form>`; }
   if (n === 4) ic = b('Başvuru Bilgileri', 'Bilgilerinizi kontrol edip başvurunuzu gönderin.') + `<form novalidate data-form="af4"><ul class="ozet">${[['Bölge', af.bolge, 'pin'], ['Apartman / Bina', af.apt.ad, 'building'], ['Daire No', af.kisi['Daire No'], 'layers'], ['Ad Soyad', af.kisi['Ad Soyad'], 'user'], ['Tel', telBicim(af.kisi.Tel), 'phone'], ['E-posta', af.kisi['E-posta'], 'mail']].map(([e, v, i]) => `<li>${ik(i)}<span>${e}</span><b>${esc(v)}</b></li>`).join('')}</ul>${guvenlik()}${ikiDugme(gonder('Başvuruyu Gönder', 'send'))}</form>`;
-  if (n === 5) ic = `<div class="sonuc kutulu">${onayIsareti()}<h3 tabindex="-1">Başvurunuz alındı!</h3><p>Airfiber başvurunuz kaydedildi. ${V.alindi}</p></div>${btn('Kapat', { is: 'kapat', ikon: null, sinif: 'tam' })}`;
+  if (n === 5) ic = ilet('Airfiber Başvurusu', { Bölge: af.bolge, 'Apartman / Bina': af.apt.ad, ...af.kisi });
   k.innerHTML = afSol() + `<div class="sag-a">${adimlar(n)}<div data-afic>${ic}</div></div>`;
-  if (af.cizildi) $('h3[tabindex]', k)?.focus({ preventScroll: true }); af.cizildi = 1; if (pen) pen.scrollTop = 0; if (n === 5) elSalla($('.otur', pen));
+  if (af.cizildi) $('h3[tabindex]', k)?.focus({ preventScroll: true }); af.cizildi = 1; if (pen) pen.scrollTop = 0;
 }
 /* apartman arama: 3 harften sonra */
 let araSaat;

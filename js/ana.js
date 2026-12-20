@@ -1,18 +1,19 @@
 /* Sayfa geçişi, düğmeler ve form gönderimleri. */
-let simdikiYol = null;
+const simdikiYol = document.documentElement.dataset.sayfa;
 function sayfaAc() {
-  const yol = decodeURIComponent(location.hash.slice(1)) || 'bireysel', s = SAYFA[yol], ilk = simdikiYol === null; if (yol === simdikiYol) return;
-  simdikiYol = yol; pencereKapat(); menuKapat(); const tek = s?.[2];
-  $('#ust').innerHTML = tek ? '' : ustMenu(yol); $('#sayfa').innerHTML = s ? s[1]() : yok(); $('#alt').innerHTML = tek ? '' : altbilgi(); $('#yuzen').hidden = !!tek;
-  document.title = s ? (yol === 'bireysel' ? s[0] : s[0] + ' | Broadmax') : 'Sayfa bulunamadı | Broadmax';
-  if (!ilk) { scrollTo({ top: 0, behavior: 'instant' }); $('#sayfa h1')?.focus({ preventScroll: true }); }
-  slaytBasla(); fiboIzle($('#sayfa'));
-  if (ilk && yol === 'bireysel') setTimeout(async () => {   // önce ana görsel iner, pencere görseli hazır olunca açılır
+  const s = SAYFA[simdikiYol], tek = s?.[2], h = location.hash.slice(1);
+  if (simdikiYol === 'bireysel' && (ADRES[h] || /^(giris|sifre|abonelik)$/.test(h))) return location.replace(yer(ADRES[h] ? h : 'online'));   // eski bağlantılar
+  if (dosyadan || !$('#sayfa').firstElementChild) { $('#ust').innerHTML = tek ? '' : ustMenu(simdikiYol); $('#sayfa').innerHTML = s ? s[1]() : yok(); $('#alt').innerHTML = tek ? '' : altbilgi(); }
+  else alanNo = $$('[data-alan]').length;   // sayfa hazır geldi: yeni alanların numarası çakışmasın
+  $('#yuzen').hidden = !!tek; slaytBasla(); fiboIzle($('#sayfa'));
+  if (simdikiYol === 'bireysel' && !gorduMu()) setTimeout(async () => {   // önce ana görsel iner, pencere görseli hazır olunca açılır
     await Promise.race([Promise.all($$('.hero img[fetchpriority]').map(g => g.decode().catch(() => {}))).then(() => { const d = document.createElement('div'); d.innerHTML = acilisGor(); return $('img', d).decode(); }).catch(() => {}), new Promise(r => setTimeout(r, 3500))]);
-    if (simdikiYol === 'bireysel' && !pen && scrollY < 300) PENCERE.acilis();
+    if (!pen && scrollY < 300) PENCERE.acilis();
   }, 900);
 }
-addEventListener('hashchange', sayfaAc);
+/* açılış penceresi ziyaret başına bir kez */
+function gorduMu() { try { const g = sessionStorage.acilis; sessionStorage.acilis = 1; return g; } catch { return false; } }
+addEventListener('pageshow', e => { if (e.persisted) menuKapat(); });
 
 /* ---- menüler ---- */
 const megaD = () => $('[data-is=mega]'), mobD = () => $('[data-is=mobilmenu]');
@@ -39,21 +40,17 @@ const IS = {
   afgeri: () => { af.adim--; if (af.adim === 3) af.kisi = { ...af.kisi }; afCiz(); }, afileri: () => { af.adim++; afCiz(); }
 };
 document.addEventListener('click', e => {
-  const d = e.target.closest('[data-is]'), a = e.target.closest('a[href^="#"]');
+  const d = e.target.closest('[data-is]'), a = e.target.closest('a');
   if (d) { const n = d.dataset.is; if (PENCERE[n]) { const v = { ...d.dataset }; menuKapat(); PENCERE[n](v); } else IS[n](d); }
-  if (a && a.hash.slice(1) === simdikiYol) { e.preventDefault(); menuKapat(); scrollTo({ top: 0 }); }
+  if (a && SAYFA[simdikiYol] && a.getAttribute('href') === yer(simdikiYol)) { e.preventDefault(); menuKapat(); scrollTo({ top: 0 }); }
   if ($('#mega.ac') && !e.target.closest('#mega,[data-is=mega]')) mega(false);
 });
 /* parola alanındaki göz düğmesi alanın odağını bozmasın */
 document.addEventListener('mousedown', e => { if (e.target.closest('[data-is=goz]')) e.preventDefault(); });
 
-/* ---- formlar: denetler, sonuç ekranını gösterir. DİKKAT: sunucuya bağlanmadı, veri henüz gönderilmiyor ---- */
+/* ---- formlar: denetler, sonra nasıl iletileceğini gösterir ---- */
 const FORM = {
-  basvuru: alindiGoster, kurumsal: f => { f.reset(); $$('[data-tur=sec]', f).forEach(k => degerKoy(k, '')); alindiGoster(); },
-  abonelik: f => { $('.o-kart').lastElementChild.remove(); $$('.o-kart h2,.o-kart .alt-y').forEach(x => x.remove()); $('.o-kart').insertAdjacentHTML('beforeend', `<div class="sonuc" style="padding-top:70px">${onayIsareti()}<h3 tabindex="-1">Başvurunuz alındı!</h3><p>${V.alindi}</p>${btn('Ana sayfaya git', { git: 'bireysel', sinif: 'tam' })}</div>`); elSalla($('.otur')); $('.sonuc h3').focus({ preventScroll: true }); $('.o-kart').scrollIntoView({ block: 'center' }); },
-  abone: f => { $('[data-abone]').innerHTML = `<div class="tamam" role="status">${onayIsareti()}<div><h3>Kaydınız alındı!</h3><p>Güncel kampanyalarımızdan haberdar olacaksınız.</p></div></div>`; const g = $('.abone .hediye'); fiboOyna(g); konfeti(g, .62, .5); },
-  mesaj: f => { const k = $('[data-mesaj]'); if (innerWidth > 1023) k.style.minHeight = k.offsetHeight + 'px'; k.innerHTML = `<div class="sonuc">${onayIsareti()}<h3 tabindex="-1">Mesajınız alındı!</h3><p>${V.alindi}</p></div>`; $('h3', k).focus({ preventScroll: true }); k.scrollIntoView({ block: 'center' }); fiboOyna($('.giris [data-oyun]')); },
-  giris: () => bildir('Şu anda giriş yapılamıyor. Destek: 392 444 01 02'),
+  basvuru: f => iletGoster(f, $('h2', pen).textContent), kurumsal: f => iletGoster(f, 'Kurumsal Başvuru'), abone: f => iletGoster(f, 'Kampanya Kaydı'), mesaj: f => iletGoster(f, 'Mesaj'),
   af1: f => { af.bolge = topla(f)['Bölge']; af.adim = 2; afCiz(); }, af3: f => { af.kisi = topla(f); af.adim = 4; afCiz(); }, af4: () => { af.adim = 5; afCiz(); }
 };
 document.addEventListener('submit', e => {

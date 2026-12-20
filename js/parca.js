@@ -5,6 +5,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)');
 const TEL = '+90 392 444 01 02', TELH = 'tel:+903924440102', POSTA = 'info@broadmax.net';
 
+/* Sayfaların adresleri (eski sitedekilerle aynı). Dosyadan açılınca bağlantılar .html ile biter. */
+const ADRES = { bireysel: '', kurumsal: 'kurumsal', wdsl: 'hizmetler-wdsl', plus: 'hizmetler-fiber', gamer: 'hizmetler-gamer', apartman: 'hizmetler-apartman', adsl: 'hizmetler-adsl', vdsl: 'hizmetler-vdsl', airfiber: 'hizmetler-airfiber', fibermax: 'fibermax', sss: 'sikca-sorulan-sorular', kampanyalar: 'kampanyalar', iletisim: 'iletisim', online: 'online-islemler' };
+let dosyadan = location.protocol === 'file:';
+const yer = y => dosyadan ? (ADRES[y] || 'index') + '.html' : ADRES[y] || './';
+const PORTAL = 'https://online.broadmax.net/';
+
 const ik = n => `<svg class="ik ik-${n}" viewBox="0 0 24 24" aria-hidden="true">${V.ikon[n].split(/ (?=M)/).map(d => `<path d="${d}"/>`).join('')}</svg>`;
 const IGNE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 24C6 16 3 12.5 3 9a9 9 0 1 1 18 0c0 3.500-3 7-9 15z" fill="currentColor" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="9" r="3.400" fill="#fff"/></svg>';
 const ikk = n => `<span class="ikon-k">${ik(n)}</span>`;
@@ -21,10 +27,10 @@ const acilisGor = () => resim('acilis-girne', { boy: BOY.acilis, alt: 'Fibo, Gir
 const indir = kok => $$('[data-srcset]', kok).forEach(g => { g.srcset = g.dataset.srcset; if (g.dataset.src) g.src = g.dataset.src; g.removeAttribute('data-srcset'); g.removeAttribute('data-src'); });
 const BOY = { hero: '(max-width:767px) 560px, (max-width:1023px) 1075px, max(100vw, 1860px)', fibo: '(max-width:1023px) 200px, 400px', acilis: '(max-width:1023px) 330px, 986px' };
 const kanat = (r = 'beyaz') => `<img class="kanat" src="img/kanat-${r}.webp" alt="" loading="lazy">`;
-/* Tıklama: ac = pencere aç, git = sayfaya git */
-const btn = (t, { git, is, sinif = '', ikon = 'arrow', ek = '' } = {}) => {
+/* Tıklama: is = pencere ya da iş, git = sayfa, url = başka adres */
+const btn = (t, { git, url = git && yer(git), is, sinif = '', ikon = 'arrow', ek = '' } = {}) => {
   const ic = `${t}${ikon ? ik(ikon) : ''}`;
-  return git ? `<a class="btn ${sinif}" href="#${git}" ${ek}>${ic}</a>` : `<button type="button" class="btn ${sinif}" ${is ? `data-is="${is}"` : ''} ${ek}>${ic}</button>`;
+  return url ? `<a class="btn ${sinif}" href="${url}" ${ek}>${ic}</a>` : `<button type="button" class="btn ${sinif}" ${is ? `data-is="${is}"` : ''} ${ek}>${ic}</button>`;
 };
 /* Ayakta duran Fibo: dokununca / üzerine gelince küçük bir hareket yapar */
 const OYUN = { router: 'zipla', kosan: 'kos', gamer: 'sallan', apartman: 'zipla', kablo: 'parla', destek: 'sallan', airfiber: 'suzul', wdsl: 'parla', plus: 'zipla', adsl: 'parla', vdsl: 'parla', kampanya: 'zipla', kopuk: 'sallan', kurumsal: 'zipla', soru: 'sallan', hediye: 'zipla' };
@@ -57,20 +63,20 @@ const PAKET = [['WDSL', 'wifi', 'wdsl'], ['Plus', 'bolt', 'plus'], ['Gamer', 'ga
 function ustMenu(yol) {
   const pk = PAKET.some(p => p[2] === yol), akt = y => y === yol || (y === null && pk) ? 'aktif' : '';
   const simdi = y => y === yol ? 'aria-current="page"' : '';
-  return `<div class="serit"><div class="ic"><a href="#iletisim">Bize Ulaşın</a><i></i><a href="${TELH}">${ik('phone')}${TEL}</a><i></i><a href="mailto:${POSTA}">${ik('mail')}${POSTA}</a><i></i><button type="button" data-is="banka">${ik('card')}Banka Hesap</button><i></i><button type="button" aria-current="true" data-is="tr">TR</button><button type="button" data-is="en">EN</button></div></div>
-  <nav class="nav" aria-label="Ana menü"><div class="ic"><a class="logo" href="#bireysel" aria-label="Broadmax ana sayfa"><img src="img/broadmax-beyaz.svg" alt="Broadmax" width="160" height="40"></a>
-    <ul class="liste">${MENU.map(([t, y]) => `<li>${y ? `<a class="${akt(y)}" href="#${y}" ${simdi(y)}>${t}</a>` : `<button type="button" class="${akt(null)}" data-is="mega" aria-expanded="false" aria-controls="mega">${t}${ik('chevron')}</button>`}</li>`).join('')}</ul>
+  return `<div class="serit"><div class="ic"><a href="${yer('iletisim')}">Bize Ulaşın</a><i></i><a href="${TELH}">${ik('phone')}${TEL}</a><i></i><a href="mailto:${POSTA}">${ik('mail')}${POSTA}</a><i></i><button type="button" data-is="banka">${ik('card')}Banka Hesap</button><i></i><button type="button" aria-current="true" data-is="tr">TR</button><button type="button" data-is="en">EN</button></div></div>
+  <nav class="nav" aria-label="Ana menü"><div class="ic"><a class="logo" href="${yer('bireysel')}" aria-label="Broadmax ana sayfa"><img src="img/broadmax-beyaz.svg" alt="Broadmax" width="160" height="40"></a>
+    <ul class="liste">${MENU.map(([t, y]) => `<li>${y ? `<a class="${akt(y)}" href="${yer(y)}" ${simdi(y)}>${t}</a>` : `<button type="button" class="${akt(null)}" data-is="mega" aria-expanded="false" aria-controls="mega">${t}${ik('chevron')}</button>`}</li>`).join('')}</ul>
     <div class="sag">${btn('Airfiber Başvuru', { sinif: 'cam', is: 'airfiber', ikon: null })}${btn('Online İşlemler', { git: 'online', ikon: null })}</div></div>
-    <div class="mega" id="mega"><div><h2>Paketler</h2><ul>${PAKET.map(([t, i, y]) => `<li><a href="#${y}" class="${y === yol ? 'secili' : ''}" ${simdi(y)}>${ikk(i)}${y === 'fibermax' ? '<img class="f" src="img/fibermax.svg" alt="Fibermax" width="122" height="34">' : t}${ik('arrow')}</a></li>`).join('')}</ul></div><div class="yan-g">${kanat()}${resim('fibo-kosan', { boy: '320px', sinif: 'fibo', sonra: 1 })}</div></div></nav>
-  <div class="mobil-ust"><a class="logo" href="#bireysel" aria-label="Broadmax ana sayfa"><img src="img/broadmax-beyaz.svg" alt="Broadmax" width="136" height="34"></a>
-    <button type="button" class="k" data-is="fiber" aria-label="Fiber hız sorgulama">${ik('search')}</button><a class="k y" href="#online" aria-label="Online İşlemler">${ik('user')}</a><button type="button" class="k" data-is="mobilmenu" aria-label="Menü" aria-expanded="false" aria-controls="mobil-menu">${ik('menu')}</button></div>
-  <nav class="mobil-menu" id="mobil-menu" aria-label="Mobil menü">${kanat()}<ul class="ana-l">${MENU.map(([t, y]) => y ? `<li><a class="s ${akt(y)}" href="#${y}" ${simdi(y)}>${t}${ik('arrow')}</a></li>` : `<li><button type="button" class="s" data-is="altmenu" aria-expanded="${pk}" aria-controls="alt-menu">${t}<span class="ak"></span></button><div class="alt-menu ${pk ? 'ac' : ''}" id="alt-menu"><ul>${PAKET.map(([p, i, a]) => `<li><a href="#${a}" ${simdi(a)}>${ikk(i)}${a === 'fibermax' ? '<img src="img/fibermax-beyaz.svg" alt="Fibermax" width="96" height="27">' : p}</a></li>`).join('')}</ul></div></li>`).join('')}</ul>
+    <div class="mega" id="mega"><div><h2>Paketler</h2><ul>${PAKET.map(([t, i, y]) => `<li><a href="${yer(y)}" class="${y === yol ? 'secili' : ''}" ${simdi(y)}>${ikk(i)}${y === 'fibermax' ? '<img class="f" src="img/fibermax.svg" alt="Fibermax" width="122" height="34">' : t}${ik('arrow')}</a></li>`).join('')}</ul></div><div class="yan-g">${kanat()}${resim('fibo-kosan', { boy: '320px', sinif: 'fibo', sonra: 1 })}</div></div></nav>
+  <div class="mobil-ust"><a class="logo" href="${yer('bireysel')}" aria-label="Broadmax ana sayfa"><img src="img/broadmax-beyaz.svg" alt="Broadmax" width="136" height="34"></a>
+    <button type="button" class="k" data-is="fiber" aria-label="Fiber hız sorgulama">${ik('search')}</button><a class="k y" href="${yer('online')}" aria-label="Online İşlemler">${ik('user')}</a><button type="button" class="k" data-is="mobilmenu" aria-label="Menü" aria-expanded="false" aria-controls="mobil-menu">${ik('menu')}</button></div>
+  <nav class="mobil-menu" id="mobil-menu" aria-label="Mobil menü">${kanat()}<ul class="ana-l">${MENU.map(([t, y]) => y ? `<li><a class="s ${akt(y)}" href="${yer(y)}" ${simdi(y)}>${t}${ik('arrow')}</a></li>` : `<li><button type="button" class="s" data-is="altmenu" aria-expanded="${pk}" aria-controls="alt-menu">${t}<span class="ak"></span></button><div class="alt-menu ${pk ? 'ac' : ''}" id="alt-menu"><ul>${PAKET.map(([p, i, a]) => `<li><a href="${yer(a)}" ${simdi(a)}>${ikk(i)}${a === 'fibermax' ? '<img src="img/fibermax-beyaz.svg" alt="Fibermax" width="96" height="27">' : p}</a></li>`).join('')}</ul></div></li>`).join('')}</ul>
     <div class="dugmeler">${btn('Online İşlemler', { git: 'online', ikon: 'user' })}${btn('Airfiber Başvuru', { sinif: 'cam', is: 'airfiber' })}</div>
-    <div><a class="il" href="${TELH}">${ik('phone')}${TEL}</a></div><div><a class="il" href="mailto:${POSTA}">${ik('mail')}${POSTA}</a></div><div><button type="button" class="il" data-is="sohbet">${ik('headset')}Canlı Destek</button></div><div><button type="button" class="il" data-is="banka">${ik('card')}Banka Hesap</button><a class="il" href="#iletisim">${ik('pin')}Bize Ulaşın</a></div>
+    <div><a class="il" href="${TELH}">${ik('phone')}${TEL}</a></div><div><a class="il" href="mailto:${POSTA}">${ik('mail')}${POSTA}</a></div><div><button type="button" class="il" data-is="sohbet">${ik('headset')}Canlı Destek</button></div><div><button type="button" class="il" data-is="banka">${ik('card')}Banka Hesap</button><a class="il" href="${yer('iletisim')}">${ik('pin')}Bize Ulaşın</a></div>
     <div class="dil"><button type="button" aria-current="true" data-is="tr">TR</button><button type="button" data-is="en">EN</button></div></nav>`;
 }
 const altbilgi = () => `<footer>${kanat('yesil')}<div class="ic"><div class="sutun">
-  <a class="logo logo-s" href="#bireysel" aria-label="Broadmax ana sayfa"><img src="img/broadmax-beyaz.svg" alt="Broadmax" width="230" height="57" loading="lazy"></a>
+  <a class="logo logo-s" href="${yer('bireysel')}" aria-label="Broadmax ana sayfa"><img src="img/broadmax-beyaz.svg" alt="Broadmax" width="230" height="57" loading="lazy"></a>
   <div class="kunye"><h3>${ik('pin')}Mağusa Merkez</h3><p>İsmet İnönü Bulvarı No: 79/B Broadmax Apt. Dumlupınar Mağusa / Kıbrıs</p></div>
   <div class="kunye"><h3>${ik('pin')}Girne</h3><p>Karaoğlanoğlu Cd. Dima Discount Karaoğlanoğlu / Girne 99300</p></div>
   <div class="ilk"><div class="kunye"><h3>${ik('phone')}Çağrı Merkezi</h3><a href="${TELH}">${TEL}</a></div><div class="kunye"><h3>${ik('mail')}E-posta</h3><a href="mailto:${POSTA}">${POSTA}</a></div></div>

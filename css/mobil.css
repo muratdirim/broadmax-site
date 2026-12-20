@@ -250,7 +250,7 @@
   .ilk .kunye + .kunye { margin-top: 18px }
   .kunye h3 { font-size: 15px; margin-bottom: 2px }
   .kunye h3 .ik { position: absolute; left: 0; top: 0; width: 44px; height: 44px; padding: 12px; border-radius: 12px; background: #FFFFFF14 }
-  .kunye a { font-size: 15px; font-weight: 500; color: #C6CFBF; min-height: 24px }
+  .kunye a { display: flex; align-items: center; font-size: 15px; font-weight: 500; color: #C6CFBF; min-height: 44px; margin: -8px 0 }
   .sos-k { display: flex; align-items: center; justify-content: space-between; margin-top: 8px }
   .sos-k h3 { margin: 0 }
   .sos a { width: 48px; height: 48px; border-radius: 14px }

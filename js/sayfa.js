@@ -10,7 +10,7 @@ const slaytBas = i => `${V.slayt[i].bas[0]} <b>${V.slayt[i].bas[1]}</b>`;
 const hero = () => `<section class="hero" aria-label="Tanıtım"><div class="sahne">${V.slayt.map((s, i) => `${resim(s.img, { boy: BOY.hero, sinif: i ? '' : 'ilk ac', hizli: !i, sonra: i, ek: `style="--mx:${[75.5, 78.5, 86][i]}%"` })}`).join('')}<div class="isik"></div></div>${kavis()}${resim('hero-magusa-on', { boy: BOY.hero, sinif: 'tas ac', hizli: 1, ek: 'style="--mx:75.5%"' })}<div class="ic"><h1 tabindex="-1">${slaytBas(0)}</h1>${cizgi()}<p class="soz" aria-live="polite">${V.slayt[0].metin}</p>${btn('Hemen Başvur', { is: 'hemen' })}
   <div class="kontrol"><div class="nokta">${V.slayt.map((_, i) => `<button type="button" data-slayt="${i}" aria-label="${i + 1}. görsel" aria-current="${!i}"></button>`).join('')}</div><button type="button" class="ok" data-slayt="geri" aria-label="Önceki görsel">${ik('back')}</button><button type="button" class="ok" data-slayt="ileri" aria-label="Sonraki görsel">${ik('arrow')}</button></div></div></section>`;
 const anaKart = s => V.ana[s].map(p => kart(p, p.sure.replace('Aylık', 'Ay'))).join('');
-const hesabim = () => `<section class="hesap">${kanat('yesil')}<div class="ic"><div><h2>Broadmax Hesabım <span>ile daha fazlasını yapın</span></h2>${cizgi()}<div class="satir"><img class="qr" src="img/qr.webp" alt="online.broadmax.net QR kodu" width="196" height="196" loading="lazy">${btn('online.broadmax.net', { git: 'online', sinif: 'siyah' })}</div></div>${resim('hesabim', { boy: '(max-width:1023px) 320px, 465px', sinif: 'tel', alt: 'Broadmax Hesabım uygulaması', ek: 'width="930" height="1120"' })}</div></section>`;
+const hesabim = () => `<section class="hesap">${kanat('yesil')}<div class="ic"><div><h2>Broadmax Hesabım <span>ile daha fazlasını yapın</span></h2>${cizgi()}<div class="satir"><img class="qr" src="img/qr.webp" alt="online.broadmax.net QR kodu" width="196" height="196" loading="lazy">${btn('online.broadmax.net', { url: PORTAL, sinif: 'siyah' })}</div></div>${resim('hesabim', { boy: '(max-width:1023px) 320px, 465px', sinif: 'tel', alt: 'Broadmax Hesabım uygulaması', ek: 'width="930" height="1120"' })}</div></section>`;
 function ana() {
   const s = secili.ana ||= 'Wireless', f = V.fmx;
   return hero() + `<section class="neden"><div class="ic"><h2 class="bas">Neden <b>Broadmax?</b></h2><ul>${V.neden.map(([b, m], i) => `<li><span class="r"><img src="img/i-${NEDEN_IK[i]}.webp" alt=""></span><h3>${b}</h3><p>${m}</p></li>`).join('')}</ul></div></section>
@@ -63,24 +63,16 @@ const OFIS = () => `<div class="ofis"><h3>MAĞUSA MERKEZ OFİS</h3>İsmet İnön
 const yok = () => `<section class="yok">${kanat()}<div class="ic"><div><p class="sayi" aria-hidden="true">404</p><h1 tabindex="-1">Aradığınız sayfa bulunamadı</h1>${cizgi()}${btn('Ana sayfaya git', { git: 'bireysel' })}</div>${fibo('kopuk')}</div></section>`;
 
 /* ---- online işlemler ---- */
-const GRUP = { WDSL: 'wdsl', ADSL: 'adsl', VDSL: 'vdsl', 'WDSL Plus': 'plus', 'Net Gamer': 'gamer', Airfiber: 'airfiber' };
-const online = ic => `<section class="online">${kanat()}<div class="ic"><div class="sol"><div class="ust-c"><a class="geri-d" href="#bireysel" aria-label="Sayfaya geri dön">${ik('back')}</a><a class="logo" href="#bireysel" aria-label="Broadmax ana sayfa"><img src="img/broadmax-beyaz.svg" alt="Broadmax" width="190" height="47"></a></div><div class="govde"><p class="ustbas">ONLİNE İŞLEMLER</p><h1 tabindex="-1"><span>Broadmax Hesabım</span> <span>ile daha fazlasını</span> <span>yapın</span></h1>${cizgi()}<p class="adres">online.broadmax.net</p></div><a class="geri-d" href="#bireysel">${ik('back')}Sayfaya geri dön</a></div>
+const online = ic => `<section class="online">${kanat()}<div class="ic"><div class="sol"><div class="ust-c"><a class="geri-d" href="${yer('bireysel')}" aria-label="Sayfaya geri dön">${ik('back')}</a><a class="logo" href="${yer('bireysel')}" aria-label="Broadmax ana sayfa"><img src="img/broadmax-beyaz.svg" alt="Broadmax" width="190" height="47"></a></div><div class="govde"><p class="ustbas">ONLİNE İŞLEMLER</p><h1 tabindex="-1"><span>Broadmax Hesabım</span> <span>ile daha fazlasını</span> <span>yapın</span></h1>${cizgi()}<p class="adres">online.broadmax.net</p></div><a class="geri-d" href="${yer('bireysel')}">${ik('back')}Sayfaya geri dön</a></div>
   <div class="sag-s"><div class="o-kart" data-fibokart>${oturan()}${ic}</div><p class="destek-s">${ik('phone')}7/24 Müşteri Destek <a href="${TELH}">392 444 01 02</a></p></div></div></section>`;
-const karsilama = () => online(`<h2>Hoş Geldiniz!</h2>${cizgi()}<div class="dikey">${btn('YENİ ABONELİK', { git: 'abonelik', sinif: 'tam' })}${btn('ABONE GİRİŞİ', { git: 'giris', sinif: 'tam soluk', ikon: 'user' })}</div>`);
-const girisYap = () => online(`<h2>Giriş Yapınız</h2><p class="alt-y">Devam etmek için abone bilgilerinizi kullanın.</p><form class="form" novalidate data-form="giris">${alan({ ad: 'Kimlik No', et: 'Kimlik No', tur: 'kimlik', yer: 'Kimlik Numarası', ikon: 'user' })}${alan({ ad: 'Şifre', et: 'Şifre', tur: 'sifre', yer: 'Şifreniz', ikon: 'shield' })}${guvenlik()}<a class="metin-btn" href="#sifre">Şifremi Unuttum</a><button class="btn tam">Giriş${ik('arrow')}</button></form>`);
-const sifre = () => online(`<a class="metin-btn" href="#giris">${ik('back')}Giriş sayfasına dön</a><h2>Şifremi Unuttum</h2><p class="alt-y">${V.sifre}</p><a class="numara" href="${TELH}">${ikk('phone')}<span><b>392 444 01 02</b><span>7/24 Müşteri Destek</span></span></a>`);
-const abonelik = () => online(`<h2 class="k">ŞİMDİ HIZLI İNTERNET İSTER MİSİNİZ?</h2><p class="alt-y y">Hemen Başvurun</p><form class="form" novalidate data-form="abonelik">${KADI()}${alan({ ad: 'Telefon', tur: 'tel', yer: '5XX XXX XXXX', ikon: 'phone' })}${KMAIL()}${KSEHIR()}${alan({ ad: 'Paket Tipi', tur: 'sec', ikon: 'wifi', secenek: Object.keys(GRUP) })}${alan({ ad: 'Paketinizi Seçiniz', tur: 'sec', ikon: 'layers' }).replace('data-alan', 'data-onemli="Önce paket tipini seçin." data-alan')}<button class="btn tam">Başvur${ik('arrow')}</button></form>`);
-document.addEventListener('secildi', e => {
-  if (e.target.dataset.alan !== 'Paket Tipi' || !e.target.closest('[data-form=abonelik]')) return;
-  const k = $('[data-alan="Paketinizi Seçiniz"]'), p = V.paket[GRUP[e.detail]]; k.dataset.secenek = JSON.stringify(p.p[p.sek[0]].map(x => x.ad)); degerKoy(k, '');
-});
+const karsilama = () => online(`<h2>Hoş Geldiniz!</h2>${cizgi()}<div class="dikey">${btn('YENİ ABONELİK', { url: PORTAL + 'auth/register', sinif: 'tam' })}${btn('ABONE GİRİŞİ', { url: PORTAL + 'auth/login', sinif: 'tam soluk', ikon: 'user' })}</div>`);
 
 /* adres -> [başlık, sayfa, üst menü var mı] */
 const SAYFA = {
   bireysel: ['Broadmax İnternet', ana], kurumsal: ['Kurumsal', kurumsal], gamer: ['Gamer İnternet Paketleri', gamer], fibermax: ['Fibermax Paketleri', fibermax],
   ...Object.fromEntries(Object.keys(V.paket).filter(k => k !== 'gamer').map(k => [k, [V.paket[k].ad + ' Paketleri', () => paket(k)]])),
   sss: ['Sıkça Sorulan Sorular', sss], kampanyalar: ['Kampanyalar', kampanyalar], iletisim: ['İletişim', iletisim],
-  online: ['Online İşlemler', karsilama, 1], giris: ['Abone Girişi', girisYap, 1], sifre: ['Şifremi Unuttum', sifre, 1], abonelik: ['Yeni Abonelik', abonelik, 1]
+  online: ['Online İşlemler', karsilama, 1]
 };
 
 /* ---- sekmeler ---- */
@@ -88,7 +80,7 @@ function sekmeSec(d) {
   const g = d.parentElement, id = g.dataset.sekme, ad = d.textContent; if (d.getAttribute('aria-selected') === 'true') return;
   $$('button', g).forEach(b => { b.setAttribute('aria-selected', b === d); b.tabIndex = b === d ? 0 : -1; }); secili[id] = ad;
   const k = $(`[data-kartlar=${id}]`), y = k.offsetHeight;
-  if (id === 'ana') { k.innerHTML = anaKart(ad); k.classList.toggle('ikili', V.ana[ad].length === 2); $('[data-tum]').href = '#' + tumYol(ad); }
+  if (id === 'ana') { k.innerHTML = anaKart(ad); k.classList.toggle('ikili', V.ana[ad].length === 2); $('[data-tum]').href = yer(tumYol(ad)); }
   else if (id === 'fibermax') k.innerHTML = fmxKartlar(ad);
   else { const p = V.paket[id === 'gamer2' ? 'gamer' : id].p[ad]; k.innerHTML = (id === 'gamer' ? p.slice(0, 2) : id === 'gamer2' ? p.slice(2) : p).map(x => kart(x, ad)).join(''); }
   if (innerWidth > 1023) { k.style.minHeight = y + 'px'; setTimeout(() => k.style.minHeight = '', 450); }
